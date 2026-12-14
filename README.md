@@ -6,8 +6,8 @@ Versione *greybox* (forme semplici al posto della grafica definitiva) di un simu
 
 ## Comandi
 
-- **Telefono / tablet** (in orizzontale): frecce a sinistra per sterzare o camminare di lato, freccia su per accelerare o avanzare, freccia giù per frenare (da fermo: retromarcia), tasto rotondo per scendere, sedersi e risalire. Al tavolo si tocca il menù.
-- **Computer:** W/S accelera e frena, A/D sterza, E interagisci, C camera. Al tavolo: 1-8 piatti, Invio ordina, P paga, Esc alzati.
+- **Telefono / tablet** (in orizzontale): frecce sinistra/destra per sterzare (a piedi: girarsi), freccia su per accelerare (a piedi: camminare), freccia giù per frenare (da fermo: retromarcia; a piedi: indietro), tasto rotondo per scendere, sedersi e risalire. Al tavolo si tocca il menù.
+- **Computer:** W/S accelera e frena (a piedi: avanti/indietro), A/D sterza (a piedi: girati), E interagisci, C camera. Al tavolo: 1-8 piatti, Invio ordina, P paga, Esc alzati.
 
 ## Note
 
