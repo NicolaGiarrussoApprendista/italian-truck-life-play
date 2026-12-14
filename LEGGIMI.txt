@@ -16,7 +16,7 @@ all'Osteria del Mezzo Carico, siediti, ordina, mangia, paga e riparti.
 
 COMANDI
   W / S ............ accelera / frena (da fermo S = retromarcia)
-  A / D ............ sterza (a piedi: muoviti)
+  A / D ............ sterza (a piedi: girati; W/S per camminare)
   Spazio ........... freno a mano
   E ................ interagisci (scendi, siediti, sali)
   C ................ camera vicina/lontana
