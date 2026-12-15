@@ -101,12 +101,11 @@ button{cursor:pointer;background:none;padding:0}
 #big.res{place-content:start center;padding-top:calc(var(--s)*.08)}
 #big.res b{font-size:min(calc(var(--s)*.92),44px);white-space:nowrap}
 @keyframes pop{0%{transform:scale(2.2);opacity:0}40%{opacity:1}100%{transform:scale(1)}}
-#call,#ask{min-height:44px;padding:6px 16px;position:absolute;z-index:4;left:50%;top:2px;transform:translateX(-50%);white-space:nowrap;font-size:16px;font-family:Rubik,system-ui,sans-serif}#ask{top:auto;bottom:3px}
+#call{min-height:44px;padding:6px 16px;position:absolute;z-index:4;left:50%;top:2px;transform:translateX(-50%);white-space:nowrap;font-size:16px;font-family:Rubik,system-ui,sans-serif}
 </style>
   <section id="board" tabindex="0" role="application" aria-label="Griglia di gioco. Frecce per spostarti, invio per lasciare il gettone, oppure i tasti da 1 a 7.">
     <div id="big" aria-hidden="true"><b class="out"></b><i></i></div>
     <button type="button" id="call" class="k y" hidden></button>
-    <button type="button" id="ask" class="k y" hidden></button>
     <div id="pic" aria-hidden="true" hidden><span class="face"><img alt=""></span><p class="bub go">Sono pronto per la partita!</p></div>
   </section>
 
@@ -114,8 +113,11 @@ button{cursor:pointer;background:none;padding:0}
 #bot{align-self:end}
 .pan{gap:13px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.row.me{grid-template-columns:minmax(0,1fr) auto}.row.r3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 58px}
-.bowl svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}.bowl[aria-pressed=true]{background:var(--y);box-shadow:0 5px 0 var(--yd)}.bowl.lb{display:none}
+.row.me{grid-template-columns:minmax(0,1fr) auto}.row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bowl{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink)}.bowl svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.bowl span{text-align:left;font-size:15px;line-height:1.1}.r3 .bowl,.bowl.lb{padding:6px 9px}.r3 .bowl span,.bowl.lb span{width:min-content}
+.bowl[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}.bowl[aria-pressed=true] svg{color:var(--y)}.bowl.lb{display:none}
+.ic3{width:46px;height:46px;border-radius:50%;background:#e3e7f1}#cMe{grid-template-columns:52px minmax(0,1fr) auto auto}.ic3[aria-pressed=true]{box-shadow:none}
 #vBowl input{width:100%;height:36px;margin:0 0 6px;accent-color:var(--gd)}
 #iName{width:100%;height:50px;border-radius:16px;background:#fff;padding:0 14px;font-weight:700;box-shadow:inset 0 3px 0 #d3d9e9;-webkit-user-select:text;user-select:text}
 #iName::placeholder{color:#5a6180;opacity:1}
@@ -138,7 +140,7 @@ button{cursor:pointer;background:none;padding:0}
 #app[data-p] #hero{display:grid}#hero .face{display:block}
 #app[data-p] #bOnline b{font-size:19px;text-wrap:balance}
 #app[data-p=lei] #sTeam,#app[data-p=lei] #pHome>.row:last-child,#app[data-p=lei] #bSend0,#app[data-p=lei] #qr,#app[data-p=lei] #bSend,#app[data-p=io] .row.me{display:none}
-#app[data-p=lei] .row.me{order:2}#app[data-p=lei] .bowl.lb{display:flex;align-items:center;gap:8px;padding:8px 15px}.bowl.lb svg{margin:0}
+#app[data-p=lei] .row.me{order:2}#app[data-p=lei] .bowl.lb{display:flex}
 #app[data-p=lei] .sheet .face{display:block;margin:4px}
 #pic{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:16px;pointer-events:none}
 #pic .face{display:block;width:calc(var(--s)*3.7);height:calc(var(--s)*3.7);border-width:8px;animation:pop .42s cubic-bezier(.2,1.5,.4,1) both}
@@ -166,7 +168,7 @@ claude-share.k2>button{width:100%}
 #app[data-end] #rx,#app:not([data-end]) #end{visibility:hidden}
 
 @media (min-height:740px){
-  .av{width:60px;height:60px}.card{grid-template-columns:60px minmax(0,1fr) auto;border-radius:25px}.who b{font-size:20px}.who span{font-size:16px}.pt{font-size:34px}
+  .av{width:60px;height:60px}.card{grid-template-columns:60px minmax(0,1fr) auto;border-radius:25px}#cMe{grid-template-columns:60px minmax(0,1fr) auto auto}.who b{font-size:20px}.who span{font-size:16px}.pt{font-size:34px}
   #rx button,#end .k,.k.s{min-height:58px}#rx canvas{width:47px;height:47px}#rx svg{width:38px;height:38px}#bOnline{min-height:76px}#pGame{gap:13px}
   #app{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
 }
@@ -180,9 +182,9 @@ claude-share.k2>button{width:100%}
   .sheet{grid-template-columns:minmax(0,1fr)}.sheet svg{width:190px;height:190px}
 }
 @media (min-aspect-ratio:11/10) and (max-width:1000px){
-  .row.me{grid-template-columns:minmax(0,1fr)}.sheet{gap:4px}.sheet svg{width:min(112px,27vh);height:min(112px,27vh)}
+  .row.me{grid-template-columns:minmax(0,1fr)}#pWait{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#pWait .sheet{grid-column:1/-1}#pWait>.k{font-size:15px;padding:6px}#pWait>:nth-child(2):last-child{grid-column:1/-1}#app[data-p=lei] #pWait .bowl{grid-column:1/-1}.sheet{gap:4px}.sheet svg{width:min(112px,27vh);height:min(112px,27vh)}
   #end{grid-template-columns:minmax(0,1fr)}
-  .card{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding-right:11px}.av{width:44px;height:44px}.pt{font-size:24px}.who b{font-size:17px}.who span{font-size:14px}
+  .card,#cMe{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding-right:11px}.ic3{display:none}.av{width:44px;height:44px}.pt{font-size:24px}.who b{font-size:17px}.who span{font-size:14px}
 }
 @media (max-width:345px){.seg button{padding:0 9px}#iName{padding:0 10px}}
 @media (max-height:600px) and (max-aspect-ratio:11/10){
@@ -195,19 +197,20 @@ claude-share.k2>button{width:100%}
       <div class="row me">
         <label><span class="sr">Il tuo nome</span><input id="iName" maxlength="12" placeholder="Il tuo nome" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
         <div class="seg" id="sTeam" role="radiogroup" aria-label="Giochi da"><button type="button" role="radio" data-v="0">Android</button><button type="button" role="radio" data-v="1">iPhone</button></div>
-        <button type="button" class="k s bowl lb"><svg viewBox="-1.500 0 27 23.500" aria-hidden="true"><path d="M6.200 10.500h11.600c0 4.300-2.300 6.800-5.800 6.800s-5.800-2.500-5.800-6.800z" fill="currentColor"/><path d="M8.500 20.800h7M13.200 7l3-4.500M3.600 8.300c-1.300 2.500-1.300 5.300 0 7.800M.9 6.300C-.9 10-.9 14.400.9 18.100M20.400 8.300c1.300 2.500 1.300 5.300 0 7.800M23.100 6.300c1.800 3.700 1.800 8.100 0 11.800"/></svg>Campane</button>
+        <button type="button" class="k s bowl lb"><svg viewBox="-1.500 0 27 23.500" aria-hidden="true"><path d="M6.200 10.500h11.600c0 4.300-2.300 6.800-5.800 6.800s-5.800-2.500-5.800-6.800z" fill="currentColor"/><path d="M8.500 20.800h7M13.200 7l3-4.500M3.600 8.300c-1.300 2.500-1.300 5.300 0 7.800M.9 6.300C-.9 10-.9 14.400.9 18.100M20.400 8.300c1.300 2.500 1.300 5.300 0 7.800M23.100 6.300c1.800 3.700 1.800 8.100 0 11.800"/></svg><span>Campane tibetane</span></button>
       </div>
       <button type="button" id="bOnline" class="k y"><b>Gioca online</b><span></span></button>
-      <div class="row r3"><button type="button" id="bCpu" class="k s">Contro il computer</button><button type="button" id="bDuo" class="k s">In due qui</button><button type="button" class="k s bowl" aria-label="Campane tibetane" title="Campane tibetane"><svg viewBox="-1.500 0 27 23.500" aria-hidden="true"><path d="M6.200 10.500h11.600c0 4.300-2.300 6.800-5.800 6.800s-5.800-2.500-5.800-6.800z" fill="currentColor"/><path d="M8.500 20.800h7M13.200 7l3-4.500M3.600 8.300c-1.300 2.500-1.300 5.300 0 7.800M.9 6.300C-.9 10-.9 14.400.9 18.100M20.400 8.300c1.300 2.500 1.300 5.300 0 7.800M23.100 6.300c1.800 3.700 1.800 8.100 0 11.800"/></svg></button></div>
+      <div class="row r3"><button type="button" id="bCpu" class="k s">Contro il computer</button><button type="button" id="bDuo" class="k s">In due qui</button><button type="button" class="k s bowl"><svg viewBox="-1.500 0 27 23.500" aria-hidden="true"><path d="M6.200 10.500h11.600c0 4.300-2.300 6.800-5.800 6.800s-5.800-2.500-5.800-6.800z" fill="currentColor"/><path d="M8.500 20.800h7M13.200 7l3-4.500M3.600 8.300c-1.300 2.500-1.300 5.300 0 7.800M.9 6.300C-.9 10-.9 14.400.9 18.100M20.400 8.300c1.300 2.500 1.300 5.300 0 7.800M23.100 6.300c1.800 3.700 1.800 8.100 0 11.800"/></svg><span>Campane tibetane</span></button></div>
     </div>
 
     <div id="pWait" class="pan" data-on="wait">
       <div class="sheet"><div id="qr"></div><span class="face"><img alt=""></span><div><h2></h2><p></p></div></div>
             <button type="button" id="bSend" class="k y">Manda il link</button>
+      <button type="button" class="k s bowl"><svg viewBox="-1.500 0 27 23.500" aria-hidden="true"><path d="M6.200 10.500h11.600c0 4.300-2.300 6.800-5.800 6.800s-5.800-2.500-5.800-6.800z" fill="currentColor"/><path d="M8.500 20.800h7M13.200 7l3-4.500M3.600 8.300c-1.300 2.500-1.300 5.300 0 7.800M.9 6.300C-.9 10-.9 14.400.9 18.100M20.400 8.300c1.300 2.500 1.300 5.300 0 7.800M23.100 6.300c1.800 3.700 1.800 8.100 0 11.800"/></svg><span>Campane tibetane</span></button>
     </div>
 
     <div id="pGame" data-on="game">
-      <div id="cMe" class="card" style="display:grid"><canvas class="av"></canvas><div class="who"><b></b><span></span></div><output class="pt">0</output><div class="say" aria-hidden="true"></div></div>
+      <div id="cMe" class="card" style="display:grid"><canvas class="av"></canvas><div class="who"><b></b><span></span></div><button type="button" class="bowl ic3" aria-label="Campane tibetane"><svg viewBox="-1.500 0 27 23.500" aria-hidden="true"><path d="M6.200 10.500h11.600c0 4.300-2.300 6.800-5.800 6.800s-5.800-2.500-5.800-6.800z" fill="currentColor"/><path d="M8.500 20.800h7M13.200 7l3-4.500M3.600 8.300c-1.300 2.500-1.300 5.300 0 7.800M.9 6.300C-.9 10-.9 14.400.9 18.100M20.400 8.300c1.300 2.500 1.300 5.300 0 7.800M23.100 6.300c1.800 3.700 1.800 8.100 0 11.800"/></svg></button><output class="pt">0</output><div class="say" aria-hidden="true"></div></div>
       <div class="deck">
         <div id="rx" role="group" aria-label="Reazioni"></div>
         <div id="end"><button type="button" id="bAgain" class="k y">Rivincita</button><button type="button" id="bQuit" class="k">Esci</button></div>
@@ -259,7 +262,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const UA=navigator.userAgent,IPAD=/iPad/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1);
 const OS=/android/i.test(UA)?'a':IPAD?'p':/iPhone|iPod/.test(UA)?'i':'d';
 const OSN={a:'Android',i:'iPhone',p:'iPad',d:'Computer'};
-const cfg=Object.assign({name:'',team:OS==='i'||OS==='p'?1:0,pace:10,lvl:2,snd:true,vib:true},LS.get('cfg',{}));
+const cfg=Object.assign({name:'',team:OS==='i'||OS==='p'?1:0,pace:10,lvl:2,snd:true,vib:true,bowl:true,bvol:.6},LS.get('cfg',{}));
 if(OS!=='d')cfg.team=OS==='a'?0:1;
 const save=()=>LS.set('cfg',cfg);
 const myName=()=>cfg.name.trim()||(OS==='d'?'Sfidante':OSN[OS]),meName=()=>cfg.name.trim()||'Tu';
@@ -300,38 +303,43 @@ const FX={
   latch(){for(let i=0;i<6;i++)burst(1500+i*260,.035,.4,i*.022)}
 };
 /* ───────── campane tibetane: nascono qui, nessuna registrazione ─────────
+   Sei campane e un sottofondo continuo, preparati appena si apre la pagina: al primo tocco suonano subito.
    Ogni campana ha parziali non armonici, a coppie appena scordate che fanno ondeggiare il suono, e una coda lunga. */
-const TONES=[174,196,232,261,348,392],bowl={on:false,out:null,buf:[],t:0,last:-1};
-async function cast(i){
-  if(bowl.buf[i])return bowl.buf[i];
-  const f=TONES[i],sr=AC.sampleRate,L=f>300?11:14,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new O(1,Math.ceil(sr*L),sr),sum=c.createGain(),dry=c.createGain(),wet=c.createGain(),hall=c.createConvolver();
-  const ir=c.createBuffer(1,Math.ceil(sr*3.4),sr),d=ir.getChannelData(0);for(let k=0,y=0;k<d.length;k++){y+=((Math.random()*2-1)-y)*.35;d[k]=y*Math.pow(1-k/d.length,2.6)}hall.buffer=ir;
-  for(const[r,a,T,b]of[[1,1,L-.7,.31],[2.71,.62,L*.68,.5],[5.15,.32,L*.4,.85],[8.2,.12,L*.2,1.4],[11.8,.045,L*.1,2]])for(const q of[-1,1]){
-    const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*r+q*b;g.gain.setValueAtTime(.0001,0);g.gain.linearRampToValueAtTime(a*.5,.012+.03/r);g.gain.exponentialRampToValueAtTime(a*.0035,T);g.gain.linearRampToValueAtTime(0,T+.6);o.connect(g);g.connect(sum);o.start(0);o.stop(T+.65)}
-  const n=c.createBufferSource(),l=c.createBiquadFilter(),e=c.createGain();n.buffer=hiss;l.type='lowpass';l.frequency.value=700;e.gain.setValueAtTime(.3,0);e.gain.exponentialRampToValueAtTime(.0001,.09);n.connect(l);l.connect(e);e.connect(sum);n.start(0);n.stop(.1);
-  dry.gain.value=.7;wet.gain.value=.55;sum.connect(dry);sum.connect(hall);hall.connect(wet);dry.connect(c.destination);wet.connect(c.destination);
-  return bowl.buf[i]=await new Promise((ok,no)=>{c.oncomplete=v=>ok(v.renderedBuffer);const r=c.startRendering();r?.then?.(ok,no)});
+const TONES=[174,196,232,261,348,392],bowl={on:false,out:null,buf:[],hum:null,hs:null,t:0,last:-1};
+function bake(sec,draw){
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let c;
+  for(const sr of[24000,44100])try{c=new O(1,Math.ceil(sr*sec),sr);break}catch{}
+  const voice=(f,a,env)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=a;env?.(g.gain);o.connect(g);g.connect(c.destination);o.start(0)};draw(voice,c);
+  return new Promise((ok,no)=>{c.oncomplete=v=>ok(v.renderedBuffer);const r=c.startRendering();r?.then?.(ok,no)});
 }
+const cast=i=>bowl.buf[i]??=bake(i>3?11:14,(voice,c)=>{
+  const f=TONES[i],L=i>3?11:14;
+  for(const[r,a,T,b]of[[1,1,L-.7,.31],[2.71,.7,L*.7,.5],[5.15,.42,L*.42,.85],[8.2,.15,L*.2,1.4],[11.8,.05,L*.1,2]])for(const q of[-1,1])
+    voice(f*r+q*b,0,g=>{g.setValueAtTime(.0001,0);g.linearRampToValueAtTime(a*.5,.01+.025/r);g.exponentialRampToValueAtTime(a*.0035,T);g.linearRampToValueAtTime(0,T+.6)});
+  for(const q of[-1,1])voice(f+q*.12,0,g=>{g.setValueAtTime(0,0);g.linearRampToValueAtTime(.16,1.8);g.linearRampToValueAtTime(0,L-.1)});       /* il bordo che continua a cantare */
+});
+/* frequenze multiple di 1/16 di hertz: dopo 16 secondi tornano tutte al punto di partenza e il giro non si sente */
+const hum=()=>bowl.hum??=bake(16,voice=>{for(const[f,a]of[[174,.1],[174.25,.1],[261,.075],[261.1875,.075],[348,.05],[348.3125,.05],[522,.028],[522.125,.028],[696,.012],[696.375,.012]])voice(f,a)});
+(async()=>{try{await cast(0);await hum();for(const i of[2,3,4,1,5])await cast(i)}catch{}})();
 async function strike(i,w,v){
-  const b=await cast(i);if(!bowl.on||!AC||AC.state!=='running')return;
-  const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime+w;s.buffer=b;s.playbackRate.value=rnd(.996,1.004);g.gain.value=v*rnd(.75,1);s.connect(g);
-  if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=rnd(-.55,.55);g.connect(p);p.connect(bowl.out)}else g.connect(bowl.out);s.start(t);
+  const b=await cast(i);if(!bowl.on||AC?.state!=='running')return;
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rnd(.996,1.004);g.gain.value=v;s.connect(g);
+  if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=rnd(-.5,.5);g.connect(p);p.connect(bowl.out)}else g.connect(bowl.out);s.start(AC.currentTime+w);
 }
 function toll(i){
-  if(!bowl.on)return;if(i===undefined)do i=Math.random()*TONES.length|0;while(i===bowl.last);bowl.last=i;
-  strike(i,.03,1).catch(()=>{});if(Math.random()<.35)strike((i+rnd(2,4)|0)%TONES.length,rnd(1.1,2.1),.55).catch(()=>{});
-  bowl.t=setTimeout(toll,rnd(3600,7200));
+  if(!bowl.on)return;const first=i!==undefined;if(!first)do i=Math.random()*TONES.length|0;while(i===bowl.last);bowl.last=i;
+  strike(i,0,first?1:rnd(.7,1)).catch(()=>{});if(first||Math.random()<.4)strike(first?3:(i+rnd(2,4)|0)%TONES.length,rnd(1.2,2),.6).catch(()=>{});
+  bowl.t=setTimeout(toll,rnd(3200,6200));
 }
-const loud=()=>.02+.27*(cfg.bvol??.6);
+const loud=()=>.04+.7*(cfg.bvol??.6),fade=(to,s)=>{const g=bowl.out.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(.0001,g.value),t);g.linearRampToValueAtTime(to,t+s)};
 function bowls(v){
-  if(v){if(!AC||AC.state!=='running'||bowl.on)return;bowl.on=true;if(!bowl.out){bowl.out=AC.createGain();bowl.out.gain.value=.0001;bowl.out.connect(AC.destination)}
-    const g=bowl.out.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(.0001,g.value),t);g.linearRampToValueAtTime(loud(),t+.4);toll(0)}
-  else if(bowl.on){bowl.on=false;clearTimeout(bowl.t);const g=bowl.out.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(.0001,g.value),t);g.exponentialRampToValueAtTime(.0001,t+1.1)}
+  if(v){if(!AC||AC.state!=='running'||bowl.on)return;bowl.on=true;
+    if(!bowl.out){bowl.out=AC.createGain();bowl.out.gain.value=.0001;const l=AC.createDynamicsCompressor();l.threshold.value=-9;l.ratio.value=12;l.attack.value=.004;l.release.value=.25;bowl.out.connect(l);l.connect(AC.destination)}
+    fade(loud(),.05);toll(0);hum().then(b=>{if(!bowl.on||bowl.hs)return;const s=bowl.hs=AC.createBufferSource();s.buffer=b;s.loop=true;s.connect(bowl.out);s.start()}).catch(()=>{})}
+  else if(bowl.on){bowl.on=false;clearTimeout(bowl.t);fade(.0001,.9);const s=bowl.hs;bowl.hs=null;try{s?.stop(AC.currentTime+1)}catch{}}
 }
-function setBowl(v){
-  cfg.bowl=v;save();try{navigator.audioSession.type=v?'playback':'auto'}catch{}                    /* su iPhone si sente anche col silenzioso */
-  wake();bowls(v);net.set({bo:v?1:null});rBowl();$('#ask').hidden=true;
-}
+function setBowl(v){cfg.bowl=v;save();mix();wake();bowls(v);rBowl()}
+const mix=()=>{try{navigator.audioSession.type=cfg.bowl?'playback':'auto'}catch{}};                /* su iPhone si sente anche col silenzioso */
 function rBowl(){for(const b of $$('.bowl'))b.setAttribute('aria-pressed',!!cfg.bowl);$('#wBowl').setAttribute('aria-checked',!!cfg.bowl);$('#vBowl').hidden=!cfg.bowl;$('#vBowl input').value=Math.round((cfg.bvol??.6)*100)}
 function buzz(p){if(!cfg.vib)return;try{if(OS==='i'||OS==='p')$('#hap').click();else if(navigator.userActivation?navigator.userActivation.hasBeenActive:true)navigator.vibrate?.(p)}catch{}}
 
@@ -516,12 +524,17 @@ if(HOST)net.st.ho=1;
 addEventListener('hashchange',()=>location.reload());
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
+/* ───────── sempre l'ultima versione ───────── */
+const VER='b3',LINK=location.origin+location.pathname+'?'+VER+'#'+table;
+const fresh_=async()=>{try{const v=(await(await fetch('versione.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[a-z0-9]{1,8}$/.test(v)&&v!==VER&&view==='home'&&!SS.get('agg-'+v)){SS.set('agg-'+v,1);location.reload()}}catch{}};
+setTimeout(fresh_,1500);setInterval(()=>{if(!document.hidden)fresh_()},240000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh_()});
+
 /* ───────── tavolo personale: nome e foto di chi invita ─────────
    I file in t/ sono cifrati con il codice del tavolo: senza il link non si aprono. */
 let pers=null,card=null;
 async function vault(part){
   const h=new Uint8Array(await crypto.subtle.digest('SHA-512',new TextEncoder().encode('forza4/foto/'+table))),n=[...h.slice(32,44)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  const r=await fetch(`t/${n}${part}.bin`);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+  const r=await fetch(`t/${n}${part}.bin?${VER}`);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
   const k=await crypto.subtle.importKey('raw',h.slice(0,32),'AES-GCM',false,['decrypt']);
   return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));
 }
@@ -535,7 +548,7 @@ if(PERS){
 }
 function dress(){
   if(pers){app.dataset.p=HOST?'io':'lei';$$('.face img').forEach(i=>i.src=pers.img.src);
-    if(HOST&&!cfg.name.trim()){cfg.name=nm.value=pers.host;save();net.set({n:myName()})}}
+    if(HOST){cfg.name=nm.value=pers.host;net.set({n:pers.host})}}
   lobby();measure();
 }
 /* la scheda di chi invita porta la sua foto, i gettoni in campo tengono la faccia */
@@ -637,13 +650,13 @@ function qr(text){
   let p='';best.forEach((r,y)=>{for(let x=0;x<n;x++)if(r[x]){let l=1;while(r[x+l])l++;p+=`M${x} ${y}h${l}v1h-${l}z`;x+=l}});
   return`<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="Codice QR del tavolo" shape-rendering="crispEdges"><path fill="#000" d="${p}"/></svg>`;
 }
-$('#qr').innerHTML=qr(location.origin+location.pathname+'#'+table);$('#qr').hidden=!$('#qr').firstChild;
+$('#qr').innerHTML=qr(LINK);$('#qr').hidden=!$('#qr').firstChild;
 /* quello che arriva dagli altri telefoni non è mai dato per buono */
 function clean(p){
   const q=p.presence;if(p.sameTab||p.kind==='agent'||!q||q.v!==1||typeof q.i!=='string')return null;
   const s=(x,n)=>typeof x==='string'?x.slice(0,n):'',d=(x,z)=>Number.isFinite(x)?x:z,two=x=>Array.isArray(x)?[d(x[0],0),d(x[1],0)]:null;
   const o=OSN[q.o]?q.o:'d';
-  return{i:s(q.i,12),n:s(q.n,12).trim()||OSN[o],o,t:q.t===1?1:0,s:s(q.s,6),e:s(q.e,8),pc:[5,10,20].includes(q.pc)?q.pc:0,w:s(q.w,12),vs:s(q.vs,12),k:s(q.k,64),tm:q.tm===1?1:0,rd:d(q.rd,0),m:typeof q.m==='string'&&/^[0-6]{1,42}$/.test(q.m)?q.m:'',h:d(q.h,null),r:two(q.r),q:two(q.q),f:two(q.f),y:d(q.y,0),z:!!q.z,ho:!!q.ho,bo:!!q.bo,p:d(q.p,0),a:d(q.a,0),at:p.updatedAt};
+  return{i:s(q.i,12),n:s(q.n,12).trim()||OSN[o],o,t:q.t===1?1:0,s:s(q.s,6),e:s(q.e,8),pc:[5,10,20].includes(q.pc)?q.pc:0,w:s(q.w,12),vs:s(q.vs,12),k:s(q.k,64),tm:q.tm===1?1:0,rd:d(q.rd,0),m:typeof q.m==='string'&&/^[0-6]{1,42}$/.test(q.m)?q.m:'',h:d(q.h,null),r:two(q.r),q:two(q.q),f:two(q.f),y:d(q.y,0),z:!!q.z,ho:!!q.ho,p:d(q.p,0),a:d(q.a,0),at:p.updatedAt};
 }
 function hear(peers){
   const m=new Map;
@@ -698,8 +711,7 @@ function listen(){
   if(p&&p.s==='play'&&p.vs===pid&&p.k===D.k){
     if(!D.seen){D.seen=true;D.r=p.r?.[0]??0;D.q=p.q?.[0]??0}
     if(D.lost||D.gone){D.lost=0;if(D.gone){D.gone=false;if(M.over===null){delete app.dataset.end;turn()}}ui()}
-    D.opp.n=p.n;M.nm[1-D.me]=p.n;
-    if(p.bo&&!cfg.bowl&&!D.ask){D.ask=true;const a=$('#ask');txt(a,`${p.n} ha messo le campane: ascolta`);a.hidden=false;setTimeout(()=>a.hidden=true,9000)}if(D.away!==p.z){D.away=p.z;ui()}
+    D.opp.n=p.n;M.nm[1-D.me]=p.n;if(D.away!==p.z){D.away=p.z;ui()}
     if(p.p&&p.p!==D.p){D.p=p.p;net.set({a:p.p})}
     if(D.sent&&p.a===D.sent){D.rtt=Math.max(1,Math.round(t-D.sentT));D.sent=0;ui()}
     if(M.mode==='net'&&M.live&&p.rd===D.rd)pull(p.m,p.f);
@@ -994,7 +1006,7 @@ function lobby(){
     const H=pers.host,o=net.others.filter(p=>HOST?!p.ho:p.ho),here=o.some(p=>!p.z),rdy=o.some(p=>p.s==='wait'&&!p.z),u=$('#hero .bub'),go_=HOST?here:rdy;
     txt(b,HOST?'Sono pronto per la partita!':`Clicca e Gioca con ${H}`);
     txt(s,!net.up?'Mi collego…':HOST?(here?'È già qui: si parte subito':OS==='d'?'Apre WhatsApp con il link':'Parte l’invito con la tua foto'):rdy?'Si parte subito':here?`${H} è collegato`:`${H} non è ancora qui: intanto scaldati`);
-    txt(u,HOST?(rdy?'Ti sta aspettando!':here?'È qui!':'Tocca il tasto giallo quando sei pronto'):rdy?'Sono pronto per la partita!':`${H} ti sfida a Forza 4`);
+    txt(u,HOST?(rdy?'Ti sta aspettando!':here?'È qui!':'Tocca il tasto giallo quando sei pronto'):rdy?'Sono pronto per la partita!':`${H} ti sfida a Forza\u00a04`);
     if(u.classList.contains('go')!==go_){u.classList.toggle('go',go_);if(go_&&view==='home'){FX.pop();buzz([20,40,20])}}
   }
   const call=$('#call');const on=view==='game'&&M.mode!=='net'&&w.length>0;if(on)txt(call,`${w[0].n} ti aspetta online`);call.hidden=!on;
@@ -1094,8 +1106,8 @@ const rTeam=seg('#sTeam',()=>cfg.team,v=>{cfg.team=v;net.set({t:v,n:myName()})})
 const sw=(id,get,set)=>{const e=$(id),r=()=>e.setAttribute('aria-checked',!!get());e.onclick=()=>{set(!get());save();r()};r();return r};
 sw('#wSnd',()=>cfg.snd,v=>{cfg.snd=v;if(v)setTimeout(FX.pop,60)});sw('#wVib',()=>cfg.vib,v=>{cfg.vib=v;if(v)buzz(40)});
 if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){const b=$('#wFull');b.hidden=false;const r=sw('#wFull',()=>document.fullscreenElement,v=>{(v?document.documentElement.requestFullscreen():document.exitFullscreen()).catch(()=>{b.hidden=true})});document.addEventListener('fullscreenchange',r)}
-for(const b of[...$$('.bowl'),$('#wBowl')])b.onclick=()=>setBowl(!cfg.bowl);$('#ask').onclick=()=>setBowl(true);
-$('#vBowl input').oninput=e=>{cfg.bvol=e.target.value/100;save();if(bowl.on)bowl.out.gain.setTargetAtTime(loud(),AC.currentTime,.08)};rBowl();if(cfg.bowl){net.st.bo=1;try{navigator.audioSession.type='playback'}catch{}}
+for(const b of[...$$('.bowl'),$('#wBowl')])b.onclick=()=>setBowl(!cfg.bowl);
+$('#vBowl input').oninput=e=>{cfg.bvol=e.target.value/100;save();if(bowl.on)bowl.out.gain.setTargetAtTime(loud(),AC.currentTime,.08)};rBowl();mix();
 $('#bMenu').onclick=()=>{rPace();rLvl();dlg.showModal();$('#dOk').focus()};
 $('#dOk').onclick=()=>dlg.close();$('#dOut').onclick=()=>{dlg.close();home()};
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1107,13 +1119,13 @@ $('#bBack').onclick=home;
 const flash=s=>{const b=$('#bSend'),o=HOST&&pers?'Manda foto e link':'Manda il link';txt(b,s);clearTimeout(b._t);b._t=setTimeout(()=>txt(b,o),1800)};
 /* il tasto di chi invita: se l'altra persona è già qui lo vede nel gioco, altrimenti parte il messaggio con la foto */
 const challenge=()=>{
-  const text=`Sono pronto per la partita! Clicca e Gioca con ${pers.host}: ${location.origin+location.pathname}#${table}`,wa='https://wa.me/?text='+encodeURIComponent(text);
+  const text=`Sono pronto per la partita! Clicca e Gioca con ${pers.host}: ${LINK}`,wa='https://wa.me/?text='+encodeURIComponent(text);
   try{navigator.clipboard?.writeText(text).catch(()=>{})}catch{}
   const d={text};if(card&&navigator.canShare?.({files:[card]}))d.files=[card];
   if(OS==='d'||!navigator.share){const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}else navigator.share(d).catch(()=>{});
 };
 const sayReady=()=>{const here=net.others.some(p=>!p.ho&&!p.z);online();if(!here)challenge()};
-const send=async()=>{if(HOST&&pers)return challenge();const url=location.origin+location.pathname+'#'+table,text='Ti sfido a Forza 4! Apri il link e tocca Gioca:';
+const send=async()=>{if(HOST&&pers)return challenge();const url=LINK,text='Ti sfido a Forza 4! Apri il link e tocca Gioca:';
   if(navigator.share&&OS!=='d'){try{await navigator.share({title:'Forza 4',text,url})}catch{}return}
   try{await navigator.clipboard.writeText(text+' '+url);flash('Link copiato')}catch{flash('Copia l’indirizzo in alto')}};
 $('#bSend').onclick=send;$('#bSend0').onclick=()=>{online();send()};
