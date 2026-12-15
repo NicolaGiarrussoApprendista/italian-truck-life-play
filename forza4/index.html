@@ -106,6 +106,7 @@ button{cursor:pointer;background:none;padding:0}
   <section id="board" tabindex="0" role="application" aria-label="Griglia di gioco. Frecce per spostarti, invio per lasciare il gettone, oppure i tasti da 1 a 7.">
     <div id="big" aria-hidden="true"><b class="out"></b><i></i></div>
     <button type="button" id="call" class="k y" hidden></button>
+    <div id="pic" aria-hidden="true" hidden><span class="face"><img alt=""></span><p class="bub go">Sono pronto per la partita!</p></div>
   </section>
 
 <style>
@@ -123,7 +124,23 @@ button{cursor:pointer;background:none;padding:0}
 #bOnline{min-height:68px;display:grid;align-content:center;gap:4px}
 #bOnline b{font-weight:800;font-size:21px;line-height:1.1}
 #bOnline span{font:500 15px/1.2 Rubik,system-ui,sans-serif}
-.k.s{font-size:16px;min-height:50px}a.k{display:grid;place-items:center;color:var(--ink);text-decoration:none}
+.k.s{font-size:16px;min-height:50px}
+#app[data-load] #pHome{visibility:hidden}
+.face{display:none;width:96px;height:96px;border-radius:50%;overflow:hidden;background:#fff;border:5px solid #fff;box-shadow:0 0 0 3px var(--ink),0 6px 0 3px rgba(10,15,36,.3);flex:none}
+.face img{display:block;width:100%;height:100%;object-fit:cover}
+.bub{position:relative;justify-self:start;background:#fff;border-radius:20px;padding:13px 17px;font:800 17px/1.25 var(--big);box-shadow:0 5px 0 var(--pl)}
+.bub::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:13px solid #fff;border-left:0}
+.bub.go{background:var(--y);box-shadow:0 5px 0 var(--yd);transform-origin:0 50%;animation:bub .34s cubic-bezier(.3,1.7,.5,1) both}@keyframes bub{0%{transform:scale(.3);opacity:0}45%{opacity:1}100%{transform:scale(1)}}.bub.go::before{border-right-color:var(--y)}
+#hero{display:none;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:0 4px 3px}
+#app[data-p] #hero{display:grid}#hero .face{display:block}
+#app[data-p] #bOnline b{font-size:19px;text-wrap:balance}
+#app[data-p=lei] #sTeam,#app[data-p=lei] #pHome>.row:last-child,#app[data-p=lei] #bSend0,#app[data-p=lei] #qr,#app[data-p=lei] #bSend,#app[data-p=io] .row.me{display:none}
+#app[data-p=lei] .row.me{grid-template-columns:minmax(0,1fr);order:2}
+#app[data-p=lei] .sheet .face{display:block;margin:4px}
+#pic{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:16px;pointer-events:none}
+#pic .face{display:block;width:calc(var(--s)*3.7);height:calc(var(--s)*3.7);border-width:8px;animation:pop .42s cubic-bezier(.2,1.5,.4,1) both}
+#pic .bub{justify-self:center;font-size:20px;text-align:center;transform-origin:50% 0;animation-delay:.2s}#pic .bub::before{left:50%;top:-12px;margin:0 0 0 -10px;border:10px solid transparent;border-bottom:13px solid var(--y);border-top:0}
+a.k{display:grid;place-items:center;color:var(--ink);text-decoration:none}
 
 .sheet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px;box-shadow:0 5px 0 var(--pl)}
 .sheet svg{width:112px;height:112px;display:block}
@@ -171,6 +188,7 @@ claude-share.k2>button{width:100%}
 </style>
   <footer id="bot">
     <div id="pHome" class="pan" data-on="home">
+      <div id="hero"><span class="face"><img alt=""></span><p class="bub" aria-live="polite"></p></div>
       <div class="row me">
         <label><span class="sr">Il tuo nome</span><input id="iName" maxlength="12" placeholder="Il tuo nome" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
         <div class="seg" id="sTeam" role="radiogroup" aria-label="Giochi da"><button type="button" role="radio" data-v="0">Android</button><button type="button" role="radio" data-v="1">iPhone</button></div>
@@ -180,7 +198,7 @@ claude-share.k2>button{width:100%}
     </div>
 
     <div id="pWait" class="pan" data-on="wait">
-      <div class="sheet"><div id="qr"></div><div><h2></h2><p></p></div></div>
+      <div class="sheet"><div id="qr"></div><span class="face"><img alt=""></span><div><h2></h2><p></p></div></div>
             <button type="button" id="bSend" class="k y">Manda il link</button>
     </div>
 
@@ -418,7 +436,7 @@ function show(a,b='',res=false){const[x,y]=big.children;txt(x,a);txt(y,b);big.cl
 
 /* ───────── avvio delle varie partite ───────── */
 function go(v){view=v;rxTeam=-1;app.dataset.view=v;if(v!=='game')delete app.dataset.end;ui();measure()}
-function clear_(){show('');delete app.dataset.end;mood[0].k=mood[1].k='';parts=[]}
+function clear_(){show('');$('#pic').hidden=true;delete app.dataset.end;mood[0].k=mood[1].k='';parts=[]}
 function demo(){const d=dump();fresh('demo',{first:Math.random()*2|0});begin(d)}
 function home(){if(duel)leave();clear_();net.set({s:'home',w:null,vs:null,k:null,h:null,y:0});const had=M&&M.mode!=='demo';go('home');flood('s');if(had)demo()}
 function solo(mode){
@@ -449,10 +467,43 @@ const net={t0:now(),room:null,up:false,dead:false,others:[],st:{v:1,i:pid,n:myNa
   room.onPeers(c=>hear(c.peers),gone);
 })();
 /* ───────── il tavolo: un codice privato in fondo all'indirizzo ───────── */
-let table=/^#[a-z0-9]{6,16}$/.test(location.hash)?location.hash.slice(1):LS.get('tavolo')||rid(10);
-if(!location.hash){LS.set('tavolo',table);history.replaceState(null,'','#'+table)}
+const HASH=/^#([a-z0-9]{6,16})(-io)?$/.exec(location.hash),table=HASH?HASH[1]:LS.get('tavolo')||rid(10);
+if(!HASH||HASH[2])LS.set('tavolo',table);if(HASH?.[2])LS.set('oste',table);
+const PERS=table.length===16,HOST=PERS&&(!!HASH?.[2]||LS.get('oste')===table);      /* tavolo personale; HOST: chi invita */
+if(!HASH||HASH[2]&&LS.get('oste')===table)history.replaceState(null,'','#'+table);
+if(HOST)net.st.ho=1;
 addEventListener('hashchange',()=>location.reload());
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+
+/* ───────── tavolo personale: nome e foto di chi invita ─────────
+   I file in t/ sono cifrati con il codice del tavolo: senza il link non si aprono. */
+let pers=null,card=null;
+async function vault(part){
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-512',new TextEncoder().encode('forza4/foto/'+table))),n=[...h.slice(32,44)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const r=await fetch(`t/${n}${part}.bin`);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+  const k=await crypto.subtle.importKey('raw',h.slice(0,32),'AES-GCM',false,['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));
+}
+if(PERS){
+  app.dataset.load='';const ready=()=>{if('load'in app.dataset||pers&&!app.dataset.p){delete app.dataset.load;dress()}};setTimeout(ready,3500);
+  (async()=>{
+    const b=await vault(''),n=b[0],img=new Image;img.src=URL.createObjectURL(new Blob([b.slice(1+n)],{type:'image/jpeg'}));await img.decode();
+    pers={host:new TextDecoder().decode(b.slice(1,1+n)).slice(0,12),img};ready();
+    if(HOST)card=new File([await vault('-c')],'sono-pronto.jpg',{type:'image/jpeg'});
+  })().catch(ready);
+}
+function dress(){
+  if(pers){app.dataset.p=HOST?'io':'lei';$$('.face img').forEach(i=>i.src=pers.img.src);
+    if(HOST&&!cfg.name.trim()){cfg.name=nm.value=pers.host;save();net.set({n:myName()})}}
+  lobby();measure();
+}
+/* la scheda di chi invita porta la sua foto, i gettoni in campo tengono la faccia */
+const photoTeam=()=>!pers?-1:M.mode==='net'?duel?.ht??-1:M.mode==='cpu'&&HOST?M.me:-1;
+function mug(el,t,sc){
+  const z=Math.round(el.clientWidth*dpr);if(!z||!art.front)return;if(el.width!==z)el.width=el.height=z;
+  const c=el.getContext('2d'),R=z/2;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,z,z);c.translate(R,R);c.scale(sc,sc);c.drawImage(art.d[t],-R,-R,z,z);
+  c.save();dot(c,0,0,R*.85);c.clip();c.drawImage(pers.img,-R*.85,-R*.85,R*1.7,R*1.7);c.restore();dot(c,0,0,R*.85);c.lineWidth=R*.07;c.strokeStyle=COL[t];c.stroke();
+}
 
 /* ───────── stanza a distanza ─────────
    Tre smistatori pubblici in parallelo: basta che ne funzioni uno. I messaggi sono cifrati con il codice
@@ -551,7 +602,7 @@ function clean(p){
   const q=p.presence;if(p.sameTab||p.kind==='agent'||!q||q.v!==1||typeof q.i!=='string')return null;
   const s=(x,n)=>typeof x==='string'?x.slice(0,n):'',d=(x,z)=>Number.isFinite(x)?x:z,two=x=>Array.isArray(x)?[d(x[0],0),d(x[1],0)]:null;
   const o=OSN[q.o]?q.o:'d';
-  return{i:s(q.i,12),n:s(q.n,12).trim()||OSN[o],o,t:q.t===1?1:0,s:s(q.s,6),e:s(q.e,8),pc:[5,10,20].includes(q.pc)?q.pc:0,w:s(q.w,12),vs:s(q.vs,12),k:s(q.k,64),tm:q.tm===1?1:0,rd:d(q.rd,0),m:typeof q.m==='string'&&/^[0-6]{1,42}$/.test(q.m)?q.m:'',h:d(q.h,null),r:two(q.r),q:two(q.q),f:two(q.f),y:d(q.y,0),z:!!q.z,p:d(q.p,0),a:d(q.a,0),at:p.updatedAt};
+  return{i:s(q.i,12),n:s(q.n,12).trim()||OSN[o],o,t:q.t===1?1:0,s:s(q.s,6),e:s(q.e,8),pc:[5,10,20].includes(q.pc)?q.pc:0,w:s(q.w,12),vs:s(q.vs,12),k:s(q.k,64),tm:q.tm===1?1:0,rd:d(q.rd,0),m:typeof q.m==='string'&&/^[0-6]{1,42}$/.test(q.m)?q.m:'',h:d(q.h,null),r:two(q.r),q:two(q.q),f:two(q.f),y:d(q.y,0),z:!!q.z,ho:!!q.ho,p:d(q.p,0),a:d(q.a,0),at:p.updatedAt};
 }
 function hear(peers){
   const m=new Map;
@@ -581,10 +632,12 @@ const fast=(a,b)=>!a?b:!b?a:Math.min(a,b);
 function engage(p){
   const low=pid<p.i,me=p.t!==cfg.team||low?cfg.team:1-cfg.team,k=keyOf(p);
   duel={k,opp:{i:p.i,n:p.n,o:p.o},me,base:coin(k),pace:fast(cfg.pace,p.pc),rd:0,sc:[0,0],t:now(),seen:false,lost:0,gone:false,ready:false,want:false,r:p.r?.[0]??0,q:p.q?.[0]??0,rn:net.st.r?.[0]??0,qn:net.st.q?.[0]??0,p:p.p,rtt:0,sent:0,h:null,away:false};
+  duel.ht=HOST?me:p.ho?1-me:-1;
   net.set({s:'play',vs:p.i,k,tm:me,rd:0,m:'',y:0,w:null,h:null,z:null});
-  const d=dump();duelRound();clear_();go('game');flood(M.first);focus_();
+  let d=dump();duelRound();clear_();go('game');flood(M.first);focus_();
   const who=M.first===me?'Cominci tu':`Comincia ${p.n}`,n=430;let c=3;
   const beat=()=>{if(c){show(String(c),who);FX.beep();buzz(12);c--;later(n,beat)}else{show('Via!');FX.beep(1);later(380,()=>{if(M.over===null)show('')});begin()}};
+  if(pers&&duel.ht>=0){$('#pic').hidden=false;FX.love();buzz([20,40,20]);say_(`${HOST?'Le hai detto':pers.host+' dice'}: sono pronto per la partita!`);later(1900,()=>$('#pic').hidden=true);d=Math.max(d,1950)}
   later(d,beat);
 }
 function duelRound(sync=false){
@@ -594,7 +647,7 @@ function nextRound(){
   const D=duel;D.rd++;D.ready=D.want=false;net.set({rd:D.rd,m:'',y:0,h:null});
   clear_();const d=dump();duelRound();ui();flood(M.first);begin(d);
 }
-const keep=()=>{const D=duel;if(D)SS.set('duel',{k:D.k,opp:D.opp,me:D.me,base:D.base,pace:D.pace,rd:D.rd,sc:D.sc,ep,m:M.mv.join(''),over:M.over!==null,at:Date.now()})};
+const keep=()=>{const D=duel;if(D)SS.set('duel',{k:D.k,opp:D.opp,me:D.me,base:D.base,pace:D.pace,rd:D.rd,sc:D.sc,ht:D.ht,ep,m:M.mv.join(''),over:M.over!==null,at:Date.now()})};
 function tellMove(f){net.set({m:M.mv.join(''),rd:duel.rd,f:[M.mv.length,Math.round(f*100)/100]});keep()}
 function tellAim(){if(!duel||M.mode!=='net'||!mine())return;const h=Math.round(aim[M.me]*50)/50;if(h!==duel.h){duel.h=h;net.set({h})}}
 /* ascolta lo sfidante: mosse, dito, facce, rivincita */
@@ -875,7 +928,7 @@ function draw(T,t){
   if(view==='game'){
     const a=M.mode==='duo'?0:M.me;
     [['#cMe',a],['#cOpp',1-a]].forEach(([q,k])=>{
-      const e=$(q+' .av'),r=e.getBoundingClientRect(),dx=lx-r.left-26,dy=ly-r.top-26,d=Math.hypot(dx,dy)||1;
+      const e=$(q+' .av');if(k===photoTeam()&&!isOn(k,t))return mug(e,k,M.turn===k&&M.over===null&&!RM?.95+.05*Math.sin(T*6):.95);const r=e.getBoundingClientRect(),dx=lx-r.left-26,dy=ly-r.top-26,d=Math.hypot(dx,dy)||1;
       let m=isOn(k,t);if(!m&&won)m=k===M.over?'win':'sad';if(!m&&hurry>.35&&M.turn===k)m='wow';
       badge(e,k,m,dx/d,dy/d,T,!m&&(T+k*2)%3.9<.11,M.turn===k&&M.over===null&&!RM?.95+.05*Math.sin(T*6):.95)});
   }
@@ -895,11 +948,19 @@ function lobby(){
   const s=$('#bOnline span'),b=$('#bOnline b'),w=net.others.filter(p=>p.s==='wait'&&!p.z),n=net.others.length;
   txt(b,w.length?`Gioca contro ${w[0].n}`:'Gioca online');
   txt(s,w.length?`Ti aspetta con ${OSN[w[0].o]==='Computer'?'il computer':'il suo '+OSN[w[0].o]}`:net.dead?'Serve un invito con un account Claude':!net.up?'Mi collego…':n?`${n===1?'Un altro telefono è':n+' telefoni sono'} già qui`:'Un Android e un iPhone, in diretta');
+  if(pers){
+    const H=pers.host,o=net.others.filter(p=>HOST?!p.ho:p.ho),here=o.some(p=>!p.z),rdy=o.some(p=>p.s==='wait'&&!p.z),u=$('#hero .bub'),go_=HOST?here:rdy;
+    txt(b,HOST?'Sono pronto per la partita!':`Clicca e Gioca con ${H}`);
+    txt(s,!net.up?'Mi collego…':HOST?(here?'È già qui: si parte subito':OS==='d'?'Apre WhatsApp con il link':'Parte l’invito con la tua foto'):rdy?'Si parte subito':here?`${H} è collegato`:`${H} non è ancora qui: intanto scaldati`);
+    txt(u,HOST?(rdy?'Ti sta aspettando!':here?'È qui!':'Tocca il tasto giallo quando sei pronto'):rdy?'Sono pronto per la partita!':`${H} ti sfida a Forza 4`);
+    if(u.classList.contains('go')!==go_){u.classList.toggle('go',go_);if(go_&&view==='home'){FX.pop();buzz([20,40,20])}}
+  }
   const call=$('#call');const on=view==='game'&&M.mode!=='net'&&w.length>0;if(on)txt(call,`${w[0].n} ti aspetta online`);call.hidden=!on;
   if(view==='wait'){
     const P=M.mode==='watch',h=$('#pWait h2'),p=$('#pWait p');
     txt(h,net.dead?'Qui la diretta non parte':P?`${M.nm[0]} contro ${M.nm[1]}`:'Aspetto l’altro telefono');
-        txt(p,!net.up&&now()-net.t0>9000?'Non riesco a collegarmi. Controlla internet: riprovo da solo.':P?'Guarda la partita: appena si libera un posto giochi tu.':'Vicino: inquadra il codice con l’altro telefono. Lontano: manda il link a chi vuoi sfidare.');
+        txt(p,!net.up&&now()-net.t0>9000?'Non riesco a collegarmi. Controlla internet: riprovo da solo.':P?'Guarda la partita: appena si libera un posto giochi tu.':pers?(HOST?'Tieni aperta questa pagina: quando tocca il pulsante si parte da soli. Se nel messaggio manca il link, incollalo: è già copiato.':`Appena ${pers.host} è pronto la partita parte da sola. Intanto scaldati con i gettoni.`):'Vicino: inquadra il codice con l’altro telefono. Lontano: manda il link a chi vuoi sfidare.');
+    if(pers&&!P)txt(h,HOST?'Invito in corso':`Aspetto ${pers.host}`);if(HOST&&pers&&$('#bSend').textContent==='Manda il link')txt($('#bSend'),'Manda foto e link');
   }
 }
 function ui(){
@@ -997,10 +1058,18 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const nm=$('#iName');nm.value=cfg.name;nm.placeholder=`Il tuo nome`;
 nm.addEventListener('input',()=>{cfg.name=nm.value.slice(0,12);save();net.set({n:myName()})});
 nm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}});
-$('#bOnline').onclick=online;$('#bCpu').onclick=()=>solo('cpu');$('#bDuo').onclick=()=>solo('duo');
+$('#bOnline').onclick=()=>HOST&&pers?sayReady():online();$('#bCpu').onclick=()=>solo('cpu');$('#bDuo').onclick=()=>solo('duo');
 $('#bBack').onclick=home;
-const flash=s=>{const b=$('#bSend'),o='Manda il link';txt(b,s);clearTimeout(b._t);b._t=setTimeout(()=>txt(b,o),1800)};
-const send=async()=>{const url=location.origin+location.pathname+'#'+table,text='Ti sfido a Forza 4! Apri il link e tocca Gioca:';
+const flash=s=>{const b=$('#bSend'),o=HOST&&pers?'Manda foto e link':'Manda il link';txt(b,s);clearTimeout(b._t);b._t=setTimeout(()=>txt(b,o),1800)};
+/* il tasto di chi invita: se l'altra persona è già qui lo vede nel gioco, altrimenti parte il messaggio con la foto */
+const challenge=()=>{
+  const text=`Sono pronto per la partita! Clicca e Gioca con ${pers.host}: ${location.origin+location.pathname}#${table}`,wa='https://wa.me/?text='+encodeURIComponent(text);
+  try{navigator.clipboard?.writeText(text).catch(()=>{})}catch{}
+  const d={text};if(card&&navigator.canShare?.({files:[card]}))d.files=[card];
+  if(OS==='d'||!navigator.share){const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}else navigator.share(d).catch(()=>{});
+};
+const sayReady=()=>{const here=net.others.some(p=>!p.ho&&!p.z);online();if(!here)challenge()};
+const send=async()=>{if(HOST&&pers)return challenge();const url=location.origin+location.pathname+'#'+table,text='Ti sfido a Forza 4! Apri il link e tocca Gioca:';
   if(navigator.share&&OS!=='d'){try{await navigator.share({title:'Forza 4',text,url})}catch{}return}
   try{await navigator.clipboard.writeText(text+' '+url);flash('Link copiato')}catch{flash('Copia l’indirizzo in alto')}};
 $('#bSend').onclick=send;$('#bSend0').onclick=()=>{online();send()};
@@ -1008,7 +1077,7 @@ $('#bQuit').onclick=home;$('#bAgain').onclick=again;$('#call').onclick=online;
 
 /* ───────── quando la pagina va in secondo piano ───────── */
 let hid=0,lock=null;
-const stay=async()=>{try{if(view==='game'&&!document.hidden&&!lock){lock=await navigator.wakeLock?.request('screen');lock?.addEventListener('release',()=>lock=null)}}catch{}};
+const stay=async()=>{try{if(view!=='home'&&!document.hidden&&!lock){lock=await navigator.wakeLock?.request('screen');lock?.addEventListener('release',()=>lock=null)}}catch{}};
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){hid=now();if(duel||view==='wait')net.set({z:1})}
   else{const d=now()-hid;last=now();if(net.st.z)net.set({z:null});if(duel){if(M.end&&M.turn===M.me)M.end=Math.max(M.end,now()+3500)}else if(M.end)M.end+=d;stay()}
