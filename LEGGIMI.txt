@@ -1,34 +1,57 @@
-ITALIAN TRUCK LIFE - versione di prova (greybox)
-=================================================
+ITALIAN TRUCK LIFE - versione 0.9.0 (di prova)
+================================================
 
-Questa è una versione GREYBOX: forme semplici al posto della grafica definitiva.
-Serve a provare il ciclo di gioco, non l'aspetto.
+Un camion rosso, 25 euro in tasca e l'Italia in miniatura: 5 regioni, 10 città, 6 osterie.
 
-AVVIO
+AVVIO SU WINDOWS
 1. Estrai lo ZIP in una cartella.
 2. Fai doppio clic su ItalianTruckLife.exe.
    Se Windows mostra "Windows ha protetto il PC", scegli "Ulteriori informazioni" e poi
    "Esegui comunque": il file non è firmato digitalmente.
 
-OBIETTIVO
-Hai fame e 25 euro. Guida fino all'area di sosta sulla destra, scendi, entra
-all'Osteria del Mezzo Carico, siediti, ordina, mangia, paga e riparti.
+AVVIO SU ANDROID (7.0 o più recente, a 64 bit)
+Va bene anche un telefono senza SIM, senza account Google e senza internet.
+1. Collega il telefono al PC con un cavo USB, tocca la notifica sulla ricarica USB e scegli
+   "Trasferimento file". Se il PC non lo vede, prova un altro cavo: molti caricano soltanto.
+2. Dal PC copia ItalianTruckLife.apk nella cartella Download del telefono.
+3. Sul telefono apri l'app File (o Archivio), vai in Download e tocca il file. Se il telefono
+   lo chiede, consenti l'installazione da questa origine. L'app non chiede nessun permesso e
+   non usa la rete.
+   Samsung: se l'installazione è bloccata, spegni "Blocco automatico" (Impostazioni, Sicurezza
+   e privacy), installa e riaccendilo.
+4. Per prima cosa: Menu - Impostazioni - Prova dispositivo (2 minuti). Alla fine c'è un
+   testo con fluidità e memoria: è la misura che ci serve di più. Copialo o fotografalo.
+   Se una versione più vecchia non si lascia aggiornare, disinstallala prima.
 
-COMANDI
-  W / S ............ accelera / frena (da fermo S = retromarcia)
-  A / D ............ sterza (a piedi: girati; W/S per camminare)
+COME SI GIOCA
+1. Hai fame: segui il navigatore fino all'osteria, scendi, siediti, ordina, mangia, paga.
+2. Vai al deposito, apri la bacheca e scegli un carico. Le missioni hanno regole di guida
+   scritte sotto al titolo: leggile prima di accettare.
+3. Consegna in orario e con la merce intera: paga, esperienza, consegne più ricche.
+4. Con i soldi fai gasolio, ripari e migliori il camion. Poi decidi tu dove andare.
+La partita si salva da sola e riprende da dove eri.
+
+COMANDI (su telefono ci sono i pulsanti a schermo; tocca la mappina per aprire la mappa)
+  W / S ............ accelera / frena (da fermo S = retromarcia); vanno bene anche le frecce
+  A / D ............ sterza (a piedi: ti giri; W/S per camminare)
   Spazio ........... freno a mano
-  E ................ interagisci (scendi, siediti, sali)
-  C ................ camera vicina/lontana
+  E ................ azione: scendi, siediti, carica, consegna, gasolio
+  M ................ mappa
+  C ................ vista: lontana, vicina, cabina
+  H ................ clacson
+  R ................ dormi fino al mattino (di notte, fermo in una sosta)
+  Tab .............. menu, impostazioni, album
+  F1 ............... mostra o nasconde l'aiuto con i tasti
+  F11 .............. schermo intero sì / no
   Al tavolo: tasti 1-8 aggiungono un piatto, Invio ordina, P paga, Esc ti alzi.
-  Funziona anche il gamepad (grilletti, stick sinistro, A = interagisci).
+  Funziona anche il gamepad (grilletti, stick sinistro, A = azione).
 
-COSA ANNOTARE (bastano 10 minuti)
-- Il gioco si avvia? Quanti FPS circa? (si può usare l'overlay della scheda video)
-- Sei riuscito a completare il giro senza aiuto? Dove ti sei bloccato?
+COSA ANNOTARE (bastano 20 minuti)
+- Il gioco si avvia? Va fluido? Modello di PC o telefono.
+- Hai capito da solo che cosa fare? Dove ti sei bloccato?
 - La guida è troppo lenta, troppo veloce, troppo "di legno"?
-- Il momento al tavolo è interessante o è solo una schermata?
-- Avresti voglia di rifarlo con un altro locale?
-- Modello di PC: processore, scheda video, RAM.
+- I suoni danno fastidio? Quale?
+- Dopo la prima consegna avevi voglia di farne un'altra?
+- Lo compreresti a 5 euro? Se no, che cosa manca?
 
-Il locale, i piatti e i prezzi sono di fantasia.
+Città, locali, ditte, piatti e prezzi sono di fantasia. Le regioni sono quelle vere.

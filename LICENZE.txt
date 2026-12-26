@@ -37,5 +37,12 @@ https://github.com/godotengine/godot/blob/4.8-stable/COPYRIGHT.txt
 Contenuti del gioco
 -------------------
 Codice, scene e dati del gioco: tutti i diritti riservati agli autori di ITALIAN TRUCK LIFE.
-Il locale "Osteria del Mezzo Carico", i suoi piatti e i suoi prezzi sono di fantasia.
-La build non contiene asset grafici o sonori di terze parti: tutte le forme sono generate da codice.
+Città, locali, ditte, piatti e prezzi sono di fantasia; le regioni sono quelle vere, come sfondo.
+La build non contiene asset grafici o sonori di terze parti: le forme nascono dal codice del gioco,
+i suoni e le musiche dallo script tools/sounds/genera_suoni.py (sintesi, nessuna registrazione),
+l'icona e la schermata d'avvio dai disegni originali in tools/icona.
+Il titolo nella schermata d'avvio è scritto con Open Sans SemiBold, il carattere predefinito di
+Godot (Copyright 2020 The Open Sans Project Authors, licenza SIL Open Font License 1.1:
+https://scripts.sil.org/OFL), trasformato in tracciati.
+Per scrivere i file audio si usano numpy (licenza BSD) e ffmpeg con libvorbis: sono strumenti di
+lavoro e non fanno parte della build.
