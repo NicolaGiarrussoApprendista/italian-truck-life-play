@@ -93,7 +93,7 @@ body {
 	let last = 0;
 	window.requestAnimationFrame = function (callback) {
 		return next(function step(time) {
-			if (time - last < 40 && time >= last) { next(step); return; }
+			if (time > last && time - last < 40) { next(step); return; }
 			last = time;
 			callback(time);
 		});
