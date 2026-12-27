@@ -32,7 +32,7 @@ COME SI GIOCA
 La partita si salva da sola e riprende da dove eri.
 
 COMANDI (su telefono ci sono i pulsanti a schermo; tocca la mappina per aprire la mappa)
-  W / S ............ accelera / frena (da fermo S = retromarcia); vanno bene anche le frecce
+  W / S ............ accelera / frena (da fermo, lascia e ripremi S = retromarcia); vanno bene anche le frecce
   A / D ............ sterza (a piedi: ti giri; W/S per camminare)
   Spazio ........... freno a mano
   E ................ azione: scendi, siediti, carica, consegna, gasolio
