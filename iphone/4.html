@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+	<head>
+		<!-- Pagina che carica il gioco nel browser: Godot la completa durante l'export (segnaposto
+		     con il dollaro). Al posto di quella predefinita, in inglese e con il logo del motore. -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+		<title>Italian Truck Life</title>
+		<meta name="description" content="Guida il tuo camion in un'Italia in miniatura: consegne, trattorie e tornanti.">
+		<meta name="theme-color" content="#211714">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+/* Il gioco non deve mai poter allargare la pagina: Safari su iPhone cambierebbe lo zoom per farcelo
+   stare, e gioco e pagina si inseguirebbero a ogni fotogramma (lo schermo traballa). */
+html, body { position: fixed; inset: 0; width: 100%; height: 100%; }
+body {
+	background: #211714;
+	color: #fff6e2;
+	font: 600 17px/1.4 "Open Sans", "Noto Sans", "Segoe UI", Roboto, Arial, sans-serif;
+	overflow: hidden;
+	overscroll-behavior: none;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+#canvas { display: block; position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+#canvas:focus { outline: none; }
+#status { position: absolute; inset: 0; display: flex; flex-direction: column; background: #211714; text-align: center; }
+#splash { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
+#load { flex: none; padding: 0 24px max(24px, 6vh); }
+#bar { width: min(420px, 70vw); height: 8px; margin: 0 auto 12px; border-radius: 4px; background: rgb(255 246 226 / .18); overflow: hidden; }
+#fill { width: 0; height: 100%; background: #f2cb80; transition: width .2s; }
+#note { margin: 0; }
+#turn { display: none; margin: 8px 0 0; color: #f2cb80; }
+.failed #bar, .failed #turn { display: none; }
+.failed #note { display: inline-block; max-width: 640px; padding: 14px 18px; border-radius: 8px; background: #b3231b; user-select: text; -webkit-user-select: text; }
+@media (orientation: portrait) and (pointer: coarse) { #turn { display: block; } }
+		</style>
+		
+	</head>
+	<body>
+		<canvas id="canvas">Questo browser non riesce a disegnare il gioco: serve una versione recente di Chrome, Edge, Firefox o Safari.</canvas>
+		<noscript>Per giocare serve JavaScript.</noscript>
+		<div id="status">
+			<img id="splash" src="../index.png" alt="Italian Truck Life">
+			<div id="load">
+				<div id="bar"><div id="fill"></div></div>
+				<p id="note" role="status">Carico il gioco…</p>
+				<p id="turn">Gira il telefono in orizzontale</p>
+			</div>
+		</div>
+		<script>
+// Il motore legge innerWidth e innerHeight a ogni fotogramma e ridimensiona il gioco se cambiano.
+// Mentre si gira un iPhone quei valori ballano: qui gli si dà la misura vera della pagina, e solo
+// quando è ferma da un attimo.
+(function () {
+	const page = document.documentElement;
+	let width = page.clientWidth;
+	let height = page.clientHeight;
+	let timer = 0;
+	let since = 0;
+	function settle() {
+		timer = 0;
+		since = 0;
+		if (page.clientWidth > 0 && page.clientHeight > 0) {
+			width = page.clientWidth;
+			height = page.clientHeight;
+		}
+	}
+	function changed() {
+		const now = Date.now();
+		since = since || now;
+		clearTimeout(timer);
+		timer = setTimeout(settle, Math.max(0, Math.min(200, since + 1000 - now)));
+	}
+	Object.defineProperty(window, 'innerWidth', { configurable: true, get: () => width });
+	Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => height });
+	window.addEventListener('resize', changed);
+	window.addEventListener('orientationchange', changed);
+	if (typeof ResizeObserver !== 'undefined') {
+		new ResizeObserver(changed).observe(page);
+	}
+	// Due dita servono a sterzare e accelerare insieme, non a ingrandire la pagina.
+	document.addEventListener('gesturestart', (event) => event.preventDefault());
+}());
+		</script>
+		<script>
+Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => 1.5 });
+</script>
+<script src="../index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "../index", "experimentalVK": false, "fileSizes": {"../index.pck": 4366628, "../index.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const GODOT_THREADS_ENABLED = false;
+(function () {
+	const status = document.getElementById('status');
+	const fill = document.getElementById('fill');
+	const note = document.getElementById('note');
+	const mb = (bytes) => Math.round(bytes / 1048576);
+
+	function fail(reason) {
+		console.error(reason);
+		status.classList.add('failed');
+		note.textContent = 'Il gioco non è partito. Ricarica la pagina; se non basta, prova con un altro browser. (' + (reason && reason.message ? reason.message : reason) + ')';
+	}
+
+	if (typeof Engine === 'undefined') {
+		fail('non è arrivato il file index.js');
+		return;
+	}
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length > 0) {
+		fail('a questo browser manca: ' + missing.join(', '));
+		return;
+	}
+	new Engine(GODOT_CONFIG).startGame({
+		onProgress: function (current, total) {
+			if (total > 0) {
+				fill.style.width = Math.min(100, 100 * current / total) + '%';
+			}
+			note.textContent = total > 0 && current >= total ? 'Preparo la strada…'
+				: 'Scarico il gioco: ' + mb(current) + (total > 0 ? ' di ' + mb(total) : '') + ' MB';
+		},
+	}).then(function () { status.remove(); }, fail);
+}());
+		</script>
+	<div id="misure" style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9;background:#000c;color:#fff;font:12px/1.4 monospace;padding:2px 8px;pointer-events:none;white-space:nowrap"></div>
+<script>
+(function () {
+	const c = document.getElementById('canvas'), box = document.getElementById('misure');
+	let last = '', n = 0, frames = 0, at = performance.now();
+	(function f() {
+		const v = window.visualViewport;
+		const k = innerWidth + 'x' + innerHeight + ' ' + c.width + 'x' + c.height + ' z' + v.scale.toFixed(2) + ' s' + Math.round(scrollX) + ',' + Math.round(scrollY) + ' v' + Math.round(v.offsetLeft) + ',' + Math.round(v.offsetTop);
+		if (k !== last) { last = k; n += 1; }
+		frames += 1;
+		const now = performance.now();
+		if (now - at > 500) { box.textContent = 'VERSIONE 4  cambi ' + n + '  ' + Math.round(frames * 1000 / (now - at)) + '/s  ' + k; frames = 0; at = now; }
+		requestAnimationFrame(f);
+	})();
+})();
+</script>
+</body>
+</html>
