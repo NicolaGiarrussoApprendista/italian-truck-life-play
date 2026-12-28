@@ -1,4 +1,4 @@
-ITALIAN TRUCK LIFE - versione 0.10.0 (di prova)
+ITALIAN TRUCK LIFE - versione 0.10.1 (di prova)
 ================================================
 
 Un camion rosso, 25 euro in tasca e l'Italia in miniatura: 20 regioni, 40 città, traghetti,
