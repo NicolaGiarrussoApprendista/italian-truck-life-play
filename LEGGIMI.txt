@@ -1,7 +1,8 @@
-ITALIAN TRUCK LIFE - versione 0.9.0 (di prova)
+ITALIAN TRUCK LIFE - versione 0.10.0 (di prova)
 ================================================
 
-Un camion rosso, 25 euro in tasca e l'Italia in miniatura: 5 regioni, 10 città, 6 osterie.
+Un camion rosso, 25 euro in tasca e l'Italia in miniatura: 20 regioni, 40 città, traghetti,
+palestra e cinque città estere da raggiungere in aereo.
 
 AVVIO SU WINDOWS
 1. Estrai lo ZIP in una cartella.
